@@ -774,7 +774,7 @@ var crochetProducts = [
 
 {id:'c20',name:'Aurora Bouquet',desc:'Flowers that never fade, handcrafted with love 🌷🧶',price:1350,emoji:'🧶',img:'https://i.postimg.cc/G2mQMzbb/IMG-6504.jpg',category:'bouquets'},
 {
-  id:'c20',
+  id:'c21',
   name:'Heart Keychain (Large)',
   desc:'Made from vibrant acrylic yarn, handcrafted with love 🌷🧶',
   price:100,
@@ -977,3 +977,221 @@ function updateCartUI() {
   document.getElementById('cart-total').textContent = '₹'+total;
   itemsEl.querySelectorAll('.cart-item-remove').forEach(function(btn){
     btn.addEventListener('click', function(){ removeFromCart(parseInt(this.getAttribute('data-index'))); });
+  });
+}
+
+// ── NOTIFICATIONS & OVERLAYS ──────────────────────────
+var toastTimer;
+function showToast(message) {
+  var toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+}
+
+function openLightbox(src) {
+  var box = document.getElementById('lightbox');
+  var img = document.getElementById('lightbox-img');
+  if (!box || !img || !src) return;
+  img.src = src;
+  box.classList.add('open');
+}
+function closeLightbox() {
+  var box = document.getElementById('lightbox');
+  var img = document.getElementById('lightbox-img');
+  if (box) box.classList.remove('open');
+  if (img) img.src = '';
+}
+
+function openCart() {
+  var overlay = document.getElementById('cart-overlay');
+  if (!overlay) return;
+  overlay.classList.add('open');
+  requestAnimationFrame(function(){ overlay.classList.add('visible'); });
+}
+function closeCart() {
+  var overlay = document.getElementById('cart-overlay');
+  if (!overlay) return;
+  overlay.classList.remove('visible');
+  setTimeout(function(){ overlay.classList.remove('open'); }, 350);
+}
+
+// ── PAGE NAVIGATION ───────────────────────────────────
+function showPage(pageName) {
+  var landing = document.getElementById('landing');
+  var nav = document.getElementById('main-nav');
+  var pages = document.querySelectorAll('.page');
+  pages.forEach(function(page){ page.classList.remove('active'); });
+  if (pageName === 'landing') {
+    if (landing) landing.style.display = 'flex';
+    if (nav) nav.style.display = 'none';
+    window.scrollTo({top:0, behavior:'smooth'});
+    return;
+  }
+  if (landing) landing.style.display = 'none';
+  if (nav) nav.style.display = 'flex';
+  var target = document.getElementById(pageName + '-page');
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(function(tab){ tab.classList.remove('active'); });
+  if (pageName === 'crochet' || pageName === 'magazine') {
+    var activeTab = document.getElementById('nav-' + pageName);
+    if (activeTab) activeTab.classList.add('active');
+  }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── PRICE FILTER ──────────────────────────────────────
+function updatePriceFilter() {
+  var minEl = document.getElementById('price-min');
+  var maxEl = document.getElementById('price-max');
+  if (!minEl || !maxEl) return;
+  var minVal = Number(minEl.value);
+  var maxVal = Number(maxEl.value);
+  if (minVal > maxVal) {
+    if (document.activeElement === minEl) maxEl.value = minVal;
+    else minEl.value = maxVal;
+    minVal = Number(minEl.value);
+    maxVal = Number(maxEl.value);
+  }
+  priceMin = minVal;
+  priceMax = maxVal;
+  var display = document.getElementById('price-display');
+  if (display) display.textContent = '₹' + priceMin + ' – ₹' + priceMax;
+  var fill = document.getElementById('price-track-fill');
+  if (fill) {
+    fill.style.left = (priceMin / 1500 * 100) + '%';
+    fill.style.width = ((priceMax - priceMin) / 1500 * 100) + '%';
+  }
+  renderProducts(crochetProducts, 'crochet-products', false);
+}
+
+// ── CHECKOUT ─────────────────────────────────────────
+function checkoutViaWhatsApp() {
+  if (!cart.length) {
+    showToast('Your cart is empty.');
+    return;
+  }
+  var lines = cart.map(function(item, index){
+    return (index + 1) + '. ' + item.name + ' — ₹' + item.price;
+  });
+  var total = cart.reduce(function(sum, item){ return sum + Number(item.price || 0); }, 0);
+  var message = 'Hi Vaishnavi! ✿ I would like to place an order from Artisan Auraaa:\n\n'
+    + lines.join('\n') + '\n\nTotal: ₹' + total
+    + '\n\nPlease let me know the next steps. Thank you!';
+  window.open('https://wa.me/918886783311?text=' + encodeURIComponent(message), '_blank', 'noopener');
+}
+
+// ── TEAM APPLICATION ──────────────────────────────────
+function submitApplication() {
+  var fields = {
+    name: document.getElementById('apply-name'),
+    age: document.getElementById('apply-age'),
+    phone: document.getElementById('apply-phone'),
+    email: document.getElementById('apply-email'),
+    instagram: document.getElementById('apply-ig'),
+    craft: document.getElementById('apply-craft'),
+    experience: document.getElementById('apply-exp'),
+    why: document.getElementById('apply-why')
+  };
+  var status = document.getElementById('apply-status');
+  if (!fields.name.value.trim() || !fields.email.value.trim() || !fields.craft.value.trim()) {
+    if (status) {
+      status.textContent = 'Please fill in your name, email address, and what you make.';
+      status.style.display = 'block';
+      status.style.background = 'var(--pink-pale)';
+      status.style.color = 'var(--pink-deep)';
+    }
+    return;
+  }
+  var body = [
+    'New Artisan Auraaa team application',
+    '',
+    'Name: ' + fields.name.value.trim(),
+    'Age: ' + fields.age.value.trim(),
+    'Phone: ' + fields.phone.value.trim(),
+    'Email: ' + fields.email.value.trim(),
+    'Instagram: ' + fields.instagram.value.trim(),
+    'What they make: ' + fields.craft.value.trim(),
+    'Experience: ' + fields.experience.value,
+    '',
+    'Why they want to join:',
+    fields.why.value.trim()
+  ].join('\n');
+  var mailto = 'mailto:artisanauraaa@gmail.com?subject=' + encodeURIComponent('Artisan Auraaa — Team Application')
+    + '&body=' + encodeURIComponent(body);
+  if (status) {
+    status.textContent = 'Your email app should open with the application details. Review it and press Send to submit.';
+    status.style.display = 'block';
+    status.style.background = 'var(--green-pale)';
+    status.style.color = 'var(--green-deep)';
+  }
+  window.location.href = mailto;
+}
+
+// ── STARTUP & EVENT LISTENERS ─────────────────────────
+document.addEventListener('DOMContentLoaded', function(){
+  renderProducts(crochetProducts, 'crochet-products', false);
+  renderProducts(magazineProducts, 'magazine-products', true);
+  renderGallery();
+  renderWorkshopPhotos();
+  renderReviews();
+
+  // Landing and top navigation
+  document.getElementById('btn-crochet').addEventListener('click', function(){ showPage('crochet'); });
+  document.getElementById('btn-magazine').addEventListener('click', function(){ showPage('magazine'); });
+  document.getElementById('nav-crochet').addEventListener('click', function(){ showPage('crochet'); });
+  document.getElementById('nav-magazine').addEventListener('click', function(){ showPage('magazine'); });
+  document.getElementById('nav-logo').addEventListener('click', function(){ showPage('landing'); });
+
+  // Shop category filters
+  var filterBar = document.getElementById('filter-bar');
+  filterBar.addEventListener('click', function(event){
+    var button = event.target.closest('.filter-pill');
+    if (!button) return;
+    activeFilter = button.getAttribute('data-cat') || 'all';
+    filterBar.querySelectorAll('.filter-pill').forEach(function(item){ item.classList.remove('active'); });
+    button.classList.add('active');
+    renderProducts(crochetProducts, 'crochet-products', false);
+  });
+
+  // Price sliders
+  document.getElementById('price-min').addEventListener('input', updatePriceFilter);
+  document.getElementById('price-max').addEventListener('input', updatePriceFilter);
+  document.getElementById('price-reset').addEventListener('click', function(){
+    document.getElementById('price-min').value = 0;
+    document.getElementById('price-max').value = 1500;
+    updatePriceFilter();
+  });
+
+  // Gallery and team pages
+  document.getElementById('btn-gallery').addEventListener('click', function(){ showPage('gallery'); });
+  document.getElementById('btn-apply').addEventListener('click', function(){ showPage('apply'); });
+  document.getElementById('apply-submit-btn').addEventListener('click', submitApplication);
+
+  // Cart
+  document.getElementById('nav-cart-btn').addEventListener('click', openCart);
+  document.getElementById('cart-close').addEventListener('click', closeCart);
+  document.getElementById('cart-overlay').addEventListener('click', function(event){
+    if (event.target === this) closeCart();
+  });
+  document.getElementById('checkout-btn').addEventListener('click', checkoutViaWhatsApp);
+
+  // Lightbox
+  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+  document.getElementById('lightbox').addEventListener('click', function(event){
+    if (event.target === this) closeLightbox();
+  });
+  document.addEventListener('keydown', function(event){
+    if (event.key === 'Escape') {
+      closeLightbox();
+      closeCart();
+    }
+  });
+});
+
+</script>
+</body>
+</html>
+
