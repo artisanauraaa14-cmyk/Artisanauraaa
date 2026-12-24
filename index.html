@@ -114,6 +114,137 @@ input[type=range].price-slider::-moz-range-thumb{width:16px;height:16px;border-r
 .magazine-page .add-to-cart{background:var(--pink-deep)}
 .add-to-cart:hover{opacity:.85;transform:scale(1.05)}
 
+
+/* MAGAZINE INSTAGRAM-STYLE POSTS */
+.magazine-posts-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),430px));
+  justify-content:center;
+  gap:2rem;
+}
+.magazine-post{
+  width:100%;
+  overflow:hidden;
+  border:1px solid var(--pink-soft);
+  border-radius:20px;
+  background:var(--warm-white);
+  box-shadow:0 10px 28px rgba(196,127,160,.10);
+}
+.magazine-post-header{
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  padding:1rem 1.2rem;
+  color:var(--pink-deep);
+  font-family:'Playfair Display',serif;
+}
+.magazine-post-avatar{
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:var(--pink-pale);
+  font-size:1.25rem;
+}
+.magazine-post-handle{font-size:.72rem;color:var(--text-mid);font-family:'Lora',serif}
+.magazine-carousel{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:var(--pink-pale);
+  touch-action:pan-y;
+  user-select:none;
+}
+.magazine-carousel img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.magazine-carousel-placeholder{
+  display:flex;
+  width:100%;
+  height:100%;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:.8rem;
+  padding:2rem;
+  color:var(--pink-deep);
+  text-align:center;
+  font-style:italic;
+  line-height:1.6;
+}
+.magazine-carousel-placeholder span{font-size:3rem;font-style:normal}
+.magazine-arrow{
+  position:absolute;
+  z-index:2;
+  top:50%;
+  width:38px;
+  height:38px;
+  transform:translateY(-50%);
+  border:0;
+  border-radius:50%;
+  background:rgba(255,255,255,.9);
+  color:var(--pink-deep);
+  font-size:1.6rem;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:0 2px 10px rgba(0,0,0,.12);
+}
+.magazine-arrow:hover{background:white;transform:translateY(-50%) scale(1.06)}
+.magazine-arrow.prev{left:12px}
+.magazine-arrow.next{right:12px}
+.magazine-carousel-count{
+  position:absolute;
+  right:12px;
+  top:12px;
+  padding:.28rem .6rem;
+  border-radius:100px;
+  background:rgba(45,45,45,.58);
+  color:white;
+  font: .72rem 'Lora',serif;
+}
+.magazine-post-dots{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  min-height:27px;
+  padding:.75rem .5rem .15rem;
+}
+.magazine-post-dot{
+  width:7px;
+  height:7px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:var(--pink-soft);
+  cursor:pointer;
+}
+.magazine-post-dot.active{background:var(--pink-deep);transform:scale(1.25)}
+.magazine-post-info{padding:.75rem 1.2rem 1.25rem}
+.magazine-post-info .product-name{font-size:1.2rem}
+.magazine-post-info .product-desc{margin:.4rem 0 .9rem}
+.magazine-post-info .product-footer{margin-top:.5rem}
+.magazine-coming-soon{
+  display:inline-block;
+  padding:.4rem .85rem;
+  border-radius:100px;
+  background:var(--pink-pale);
+  color:var(--pink-deep);
+  font-size:.78rem;
+  font-style:italic;
+}
+@media(max-width:600px){
+  .magazine-posts-grid{grid-template-columns:minmax(0,1fr)}
+  .magazine-post{border-radius:16px}
+}
+
 /* ACTION BUTTONS */
 .action-buttons-section{max-width:700px;margin:0 auto;padding:0 2rem 4rem;display:flex;flex-direction:column;gap:1rem}
 .action-btn{display:flex;align-items:center;gap:1.2rem;padding:1.4rem 2rem;border-radius:18px;border:2px solid;cursor:pointer;background:transparent;transition:all .3s ease;text-align:left;width:100%}
@@ -593,8 +724,8 @@ html{scroll-behavior:smooth}
   </div>
   <div class="divider"><div class="divider-line" style="background:var(--pink-soft)"></div><span>🌸</span><div class="divider-line" style="background:var(--pink-soft)"></div></div>
   <div class="section">
-<p class="section-title">✦ Coming Soon ✦</p>
-<div id="magazine-products" class="products-grid"></div>
+<p class="section-title">✦ The Magazine Collection ✦</p>
+<div id="magazine-products" class="magazine-posts-grid"></div>
   </div>
 
   <!-- Custom Magazine Banner -->
@@ -784,8 +915,29 @@ var crochetProducts = [
 },
 ];
 var magazineProducts = [
-  {id:'m1',name:'The Mini Birthday Zine !',desc:'A 8 page custom birthday magazine printed on premium quality paper',price:550,emoji:'📖',img:null},
-  {id:'m2',name:'Coming Soon',desc:'Coming soon!',price:0,emoji:'✿',img:null},
+  {
+    id:'m1',
+    name:'The Mini Birthday Zine!',
+    desc:'An 8-page custom birthday magazine printed on premium-quality paper.',
+    price:550,
+    emoji:'📖',
+    img:"https://i.postimg.cc/SRHDrmVw/IMG-20261224-WA0056.jpg",
+    images:[
+  " https://i.postimg.cc/gJJsbxTy/IMG-20260909-WA0012.jpg",
+ " https://i.postimg.cc/3N0ZWP7n/IMG-20261224-WA0053.jpg",
+ " https://i.postimg.cc/8kF8hczK/IMG-20261224-WA0051.jpg",
+   " https://i.postimg.cc/jdNGF1NC/IMG-20261224-WA0048.jpg"
+    ]
+  },
+  {
+    id:'m2',
+    name:'Coming Soon',
+    desc:'A new edition is on its way!',
+    price:0,
+    emoji:'✿',
+    img:null,
+    images:[]
+  }
 ];
 
 var btsPhotos = [
@@ -883,6 +1035,136 @@ function renderProducts(products, containerId, isMag) {
   setTimeout(function(){
     el.querySelectorAll('.product-card').forEach(function(c){ c.classList.add('settled'); });
   }, 1700);
+}
+
+/* Render each magazine as an Instagram-style, swipeable carousel post. */
+function renderMagazinePosts() {
+  var el = document.getElementById('magazine-products');
+  if (!el) return;
+
+  el.innerHTML = magazineProducts.map(function(product, index) {
+    var images = product.images && product.images.length
+      ? product.images
+      : (product.img ? [product.img] : []);
+    var firstImage = images.length
+      ? '<img src="' + images[0] + '" alt="' + product.name + ' — page 1">'
+      : '<div class="magazine-carousel-placeholder"><span>' + product.emoji + '</span><div>Add your magazine photos here to preview the pages.</div></div>';
+
+    var dots = images.map(function(_, imageIndex) {
+      return '<button type="button" class="magazine-post-dot ' +
+        (imageIndex === 0 ? 'active' : '') +
+        '" data-slide="' + imageIndex +
+        '" aria-label="Show page ' + (imageIndex + 1) + '"></button>';
+    }).join('');
+
+    var controls = images.length > 1
+      ? '<button type="button" class="magazine-arrow prev" aria-label="Previous page">‹</button>' +
+        '<button type="button" class="magazine-arrow next" aria-label="Next page">›</button>' +
+        '<span class="magazine-carousel-count">1 / ' + images.length + '</span>'
+      : '';
+
+    var purchaseControl = product.price > 0
+      ? '<button type="button" class="add-to-cart" data-pid="' + product.id + '">Add to Cart</button>'
+      : '<span class="magazine-coming-soon">Coming soon</span>';
+
+    return '<article class="magazine-post" data-mag-index="' + index + '">' +
+      '<div class="magazine-post-header">' +
+        '<div class="magazine-post-avatar">✿</div>' +
+        '<div><strong>Artisan Auraaa</strong><div class="magazine-post-handle">Magazine edition</div></div>' +
+      '</div>' +
+      '<div class="magazine-carousel" aria-label="' + product.name + ' pages">' +
+        firstImage + controls +
+      '</div>' +
+      '<div class="magazine-post-dots">' + dots + '</div>' +
+      '<div class="magazine-post-info">' +
+        '<div class="product-name">' + product.name + '</div>' +
+        '<div class="product-desc">' + product.desc + '</div>' +
+        '<div class="product-footer">' +
+          '<div class="product-price">' + (product.price > 0 ? '₹' + product.price : '') + '</div>' +
+          purchaseControl +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+
+  el.querySelectorAll('.magazine-post').forEach(function(post) {
+    var productIndex = Number(post.getAttribute('data-mag-index'));
+    var product = magazineProducts[productIndex];
+    var images = product.images && product.images.length
+      ? product.images
+      : (product.img ? [product.img] : []);
+    if (!images.length) return;
+
+    var carousel = post.querySelector('.magazine-carousel');
+    var counter = post.querySelector('.magazine-carousel-count');
+    var dots = post.querySelectorAll('.magazine-post-dot');
+    var currentSlide = 0;
+
+    function showSlide(nextIndex) {
+      currentSlide = (nextIndex + images.length) % images.length;
+      var oldImage = carousel.querySelector('img');
+      var newImage = document.createElement('img');
+      newImage.src = images[currentSlide];
+      newImage.alt = product.name + ' — page ' + (currentSlide + 1);
+
+      if (oldImage) {
+        carousel.replaceChild(newImage, oldImage);
+      } else {
+        var placeholder = carousel.querySelector('.magazine-carousel-placeholder');
+        if (placeholder) placeholder.remove();
+        carousel.insertBefore(newImage, carousel.firstChild);
+      }
+
+      dots.forEach(function(dot, dotIndex) {
+        dot.classList.toggle('active', dotIndex === currentSlide);
+      });
+      if (counter) counter.textContent = (currentSlide + 1) + ' / ' + images.length;
+    }
+
+    var previousButton = post.querySelector('.magazine-arrow.prev');
+    var nextButton = post.querySelector('.magazine-arrow.next');
+
+    if (previousButton) {
+      previousButton.addEventListener('click', function() {
+        showSlide(currentSlide - 1);
+      });
+    }
+    if (nextButton) {
+      nextButton.addEventListener('click', function() {
+        showSlide(currentSlide + 1);
+      });
+    }
+
+    dots.forEach(function(dot) {
+      dot.addEventListener('click', function() {
+        showSlide(Number(this.getAttribute('data-slide')));
+      });
+    });
+
+    var touchStartX = null;
+    carousel.addEventListener('touchstart', function(event) {
+      touchStartX = event.changedTouches[0].clientX;
+    }, {passive:true});
+
+    carousel.addEventListener('touchend', function(event) {
+      if (touchStartX === null) return;
+      var difference = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(difference) > 40 && images.length > 1) {
+        showSlide(currentSlide + (difference < 0 ? 1 : -1));
+      }
+      touchStartX = null;
+    }, {passive:true});
+  });
+
+  el.querySelectorAll('.magazine-post .add-to-cart').forEach(function(button) {
+    button.addEventListener('click', function() {
+      var productId = this.getAttribute('data-pid');
+      var product = magazineProducts.find(function(item) {
+        return item.id === productId;
+      });
+      if (product) addToCart(product);
+    });
+  });
 }
 
 function renderGallery() {
@@ -1133,7 +1415,7 @@ function submitApplication() {
 // ── STARTUP & EVENT LISTENERS ─────────────────────────
 document.addEventListener('DOMContentLoaded', function(){
   renderProducts(crochetProducts, 'crochet-products', false);
-  renderProducts(magazineProducts, 'magazine-products', true);
+  renderMagazinePosts();
   renderGallery();
   renderWorkshopPhotos();
   renderReviews();
